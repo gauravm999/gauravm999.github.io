@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0a0f14">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Mahajan</title>
+<meta name="claude:search" content="Personal website of a Data and AI leader: a single scrolling page with career impact, CPG/Retail and Media use cases, production MLOps and agentic AI work, pre-sales and advisory results, vision, values and experience. Dark editorial design: ink background, ivory Geist headlines with aqua accents, mono section labels with a large career-trajectory chart in the hero. A professional portfolio, résumé site or consultant profile.">
+<meta name="description" content="Gaurav Mahajan, Data & AI leader: 19+ years taking ML and agentic AI from use-case discovery to production across CPG/Retail, Media and Telecom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f14;--ink:#ece7db;--mut:#9ba3a7;--line:#1e2830;--soft:#0f161d;--card:#0d141a;--v:#62d6c6;--vt:#62d6c6;--w2:#e8a15c;--serif:"Geist","Inter",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Geist",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.035em}
+h1 em,h2 em,h3 em,.vis em{font-style:normal;color:var(--v)}
+h1{font-size:clamp(40px,5.6vw,84px);letter-spacing:-.045em}
+h2{font-size:clamp(32px,4vw,58px);margin-bottom:14px}
+h3{font-size:clamp(24px,2.2vw,30px)}
+p{margin:0 0 12px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px);border-top:1px solid var(--line)}
+.w{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--mut);max-width:62ch}
+.mut{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+.eye{display:flex;align-items:center;gap:14px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:22px}
+.eye b{color:var(--v);font-weight:500}
+.eye::after{content:"";height:1px;width:min(160px,20vw);background:var(--line)}
+
+/* nav */
+nav{position:relative;z-index:5;background:rgba(10,15,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);max-width:none}
+nav b{font-family:var(--serif);font-size:24px;font-weight:400;flex:none}
+nav b i{color:var(--v)}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .scroll a{flex:none;text-decoration:none;padding:10px 11px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--v)}
+@media (min-width:900px){nav{position:sticky;top:0}}
+@media (max-width:899px){nav .w{flex-direction:column;align-items:flex-start;gap:4px}nav .scroll{margin-left:-11px;width:calc(100% + 11px)}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,88px) max(5vw,16px) 0;position:relative;background:radial-gradient(60% 55% at 85% 20%,rgba(98,214,198,.10),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(232,161,92,.06),transparent 70%)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.hero .eye{margin-bottom:26px}
+.hero .eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px rgba(98,214,198,.18)}
+.hero .eye::after{display:none}
+.hero .photo{width:clamp(108px,10vw,140px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;filter:grayscale(.25) contrast(1.05);border:1px solid var(--line);outline:1px solid rgba(98,214,198,.5);outline-offset:6px;margin:6px 0 22px 6px}
+.hero .name{font:500 clamp(28px,2.6vw,36px)/1.1 var(--serif);margin:0 0 4px}
+.hero .role{font:500 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:30px}
+.hero h1{max-width:15ch;margin-bottom:24px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:0;font:500 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid #3a4448;color:var(--ink);background:transparent;cursor:pointer}
+.btn.p{background:var(--v);border-color:var(--v);color:#0a0f14}
+.btn:hover{border-color:var(--v)}
+.btn.p:hover{filter:brightness(1.08)}
+.chart{margin-top:clamp(12px,2vw,24px);margin-inline:calc(-1*max(5vw,16px));height:clamp(300px,36vw,440px);position:relative}
+.chart svg{width:100%;height:100%;display:block}
+@media (min-width:1000px){.chart{margin-top:clamp(-260px,-17vw,-140px)}}
+.chart text{font:500 13px "Geist",sans-serif;fill:var(--ink)}
+.chart text.y{font:500 22px var(--serif);font-style:normal;fill:var(--v)}
+.chart text.in{font:500 11px var(--mono);letter-spacing:.14em;fill:var(--mut);text-transform:uppercase}
+
+/* ticker */
+.tick{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;font:500 12.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.tick div{display:inline-flex;gap:28px;padding-right:28px;animation:tk 48s linear infinite}
+.tick i{font-style:normal;color:var(--v)}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tick div{animation:none}}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.figs div{padding:26px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs strong{display:block;font:500 clamp(44px,4.6vw,64px)/1 var(--serif);margin-bottom:10px}
+.figs span{font-size:14.5px;color:var(--mut)}
+.figs .k strong{color:var(--v);font-style:normal}
+
+/* domain sections */
+.dark{background:var(--soft)}
+.verm{background:linear-gradient(180deg,#0c1419,#0a0f14)}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
+@media (max-width:820px){.head{grid-template-columns:1fr}}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:8px 12px;border:1px solid var(--line);font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ucs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.uc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:28px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);transition:background .2s}
+.uc:hover{background:#111a21}
+.uc h3{font-size:clamp(24px,2vw,28px);grid-column:1}
+.uc .ctx{font:500 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--v);grid-column:1;grid-row:1;margin-bottom:6px}
+.uc h3{grid-row:2}
+.uc p{grid-column:1/-1;margin:10px 0 0;font-size:15.5px;color:var(--mut)}
+.uc .r{grid-row:1/3;grid-column:2;text-align:right;font:500 clamp(32px,3vw,42px)/1 var(--serif);font-style:normal;color:var(--ink);align-self:start}
+.uc .r small{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--mut);margin-top:8px;max-width:14ch;margin-left:auto}
+.uc .t{grid-column:1/-1;font:500 11px/1.6 var(--mono);letter-spacing:.06em;color:#6f797e;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+
+/* other domains */
+.od{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.od article{padding:26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.od h3{margin-bottom:14px}
+.od ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mut)}
+.od li{padding:10px 0;border-top:1px solid var(--line)}
+.od b{color:var(--v);font-weight:600}
+
+/* production */
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:8px 0 48px}
+.life div{padding:26px}
+.life div+div{border-left:1px solid var(--line)}
+.life div:nth-child(3){background:rgba(98,214,198,.06)}
+.life h3{font-size:26px;margin-bottom:14px}
+.life ol{margin:0;padding-left:20px;font-size:15px;color:var(--mut)}
+.life li{margin-bottom:4px}
+@media (max-width:760px){.life{grid-template-columns:1fr}.life div+div{border-left:0;border-top:1px solid var(--line)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.pr{list-style:none;margin:0;padding:0}
+.pr li{display:grid;grid-template-columns:minmax(0,1fr);padding:16px 0;border-top:1px solid var(--line)}
+.pr li b{display:block;font:500 22px/1.2 var(--serif);margin-bottom:4px}
+.stackl{display:grid}
+.stackl div{display:grid;grid-template-columns:12.5em minmax(0,1fr);align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.stackl b{font:600 15px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+@media (max-width:480px){.stackl div{grid-template-columns:1fr;gap:2px}}
+
+/* case study */
+.bars{display:grid;gap:20px}
+.bar .l{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px}
+.bar .l b{font-weight:500}
+.bar .trk{height:30px;background:#141d24;overflow:hidden;display:grid;gap:3px}
+.bar .f{height:100%;background:var(--v);display:flex;align-items:center;padding-left:10px;font:500 12px var(--mono);color:#0a0f14;white-space:nowrap}
+.bar .f.o{background:#3a464d;color:var(--ink)}
+.bar .pair{display:grid;gap:4px}
+.bar .pair .trk{height:26px}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:40px}
+.loop div{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.loop b{display:block;color:var(--v);font:500 24px/1.2 var(--serif);font-style:normal;margin-bottom:4px}
+.loop span{font-size:14.5px;color:var(--mut)}
+
+/* presales */
+.big{font:600 clamp(72px,10.5vw,148px)/.9 var(--serif);font-style:normal;color:var(--v);letter-spacing:-.03em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:40px 0 0;padding:0;list-style:none;counter-reset:s;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.steps li{counter-increment:s;padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:500 21px/1.2 var(--serif)}
+.steps li::before{content:"0" counter(s);display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--v);margin-bottom:10px}
+.steps li small{display:block;font:400 14px/1.5 "Geist",sans-serif;color:var(--mut);margin-top:8px}
+.eng{list-style:none;margin:0;padding:0}
+.eng li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-top:1px solid var(--line)}
+.eng li b{font:500 21px/1.25 var(--serif)}
+.eng li em{font:500 30px/1 var(--serif);font-style:normal;color:var(--v);grid-row:1/3;grid-column:2;text-align:right}
+.eng li span{font-size:14.5px;color:var(--mut)}
+.obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:28px}
+.obj div{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.obj .small{font:500 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.obj strong{display:block;font:500 46px/1 var(--serif);font-style:normal;color:var(--v);margin:10px 0 6px}
+.obj small{font-size:13.5px;color:var(--mut)}
+
+/* vision */
+.vis{font:500 clamp(32px,3.8vw,54px)/1.1 var(--serif);max-width:22ch;margin-bottom:18px}
+.vis em{color:var(--v)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:56px}
+.vals>div{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vals h3{margin-bottom:14px}
+.vals ul{margin:0;padding:0;list-style:none;color:var(--mut);font-size:15.5px}
+.vals li{padding:10px 0;border-top:1px solid var(--line)}
+.vals li b{color:var(--ink);font-weight:600}
+
+/* experience */
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.tl .d{font:500 11.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-top:6px}
+.tl h3{font-size:28px}
+.tl h3 span{color:var(--mut);font-style:normal}
+.tl ul{margin:10px 0 0;padding-left:18px;font-size:15.5px;color:var(--mut)}
+.tl li li{margin-bottom:4px}
+.tl .yr{height:3px;background:var(--line);margin-top:12px;position:relative}
+.tl .yr i{position:absolute;top:0;bottom:0;background:var(--v)}
+@media (max-width:640px){.tl>li{grid-template-columns:1fr}}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px);margin-top:56px}
+.creds ul{margin:0;padding:0;list-style:none;color:var(--mut)}
+.creds li{padding:10px 0;border-top:1px solid var(--line)}
+
+/* contact */
+.contact{background:radial-gradient(50% 70% at 90% 100%,rgba(98,214,198,.10),transparent 70%)}
+.contact .two{align-items:end}
+.links{display:grid;border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;min-height:44px;align-items:center}
+.links a:hover{color:var(--v)}
+.links a span{font:400 15px/1.4 "Geist",sans-serif;letter-spacing:0;text-transform:none;color:var(--mut);overflow-wrap:anywhere;text-align:right}
+#agent .head{align-items:start}
+.req{margin-top:20px;padding:24px;border:1px solid var(--line);background:var(--bg)}
+.req label{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.req .opt{opacity:.7}
+.req input,.req textarea{display:block;width:100%;margin-top:8px;padding:12px;font:400 16px "Geist",sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--soft);border:1px solid #2a353d;border-radius:0}
+.req input:focus,.req textarea:focus{outline:1px solid var(--v);border-color:var(--v)}
+.req [aria-invalid=true]{border-color:var(--w2)}
+.req .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 16px}
+.req .err{color:var(--w2);font-size:14.5px;font-weight:500;margin:0 0 14px}
+.req .err:empty{display:none}
+.req.ok p{margin:0 0 10px}
+.req.ok a{color:var(--v)}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font:500 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+ <div class="w">
+  <b>Gaurav <i>Mahajan</i></b>
+  <div class="scroll">
+   <a href="#impact">Impact</a>
+   <a href="#cpg-retail">CPG &amp; Retail</a>
+   <a href="#media">Media</a>
+   <a href="#production">Production</a>
+   <a href="#agent">Agent case study</a>
+   <a href="#advisory">Pre-sales &amp; advisory</a>
+   <a href="#vision">Vision &amp; values</a>
+   <a href="#experience">Experience</a>
+   <a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="top">
+  <div>
+   <div class="eye">Toronto, Canada · Data &amp; AI leadership · 19+ years</div>
+   <img class="photo" src="data:image/jpeg;base64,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" alt="Portrait of Gaurav Mahajan" width="210" height="210">
+   <p class="name">Gaurav Mahajan</p>
+   <div class="role">Data &amp; AI Leader · ML, MLOps &amp; Agentic AI</div>
+   <h1>I help enterprises decide where AI will <em>pay off</em>, then build it into <em>production.</em></h1>
+   <p class="lede">19+ years across CPG/Retail, Media and Telecom: from AI maturity assessments and use-case roadmaps to recommenders serving 15–20M decisions a month and governed AI agents running in production.</p>
+   <div class="cta">
+    <a class="btn p" href="#contact">Start a conversation →</a>
+    <a class="btn" href="#cpg-retail">See the use cases</a>
+   </div>
+  </div>
+ </div>
+ <div class="chart" id="arc" role="img" aria-label="Career trajectory from retail BI in 2006 to agentic AI in production in 2025">
+  <svg id="arcsvg"></svg>
+ </div>
+</header>
+
+<div class="tick" aria-label="Available for AI leadership roles, advisory, pre-sales and speaking"><div aria-hidden="true"><span>Available for AI leadership roles</span><i>✦</i><span>Advisory</span><i>✦</i><span>Pre-sales &amp; AI strategy</span><i>✦</i><span>Agentic AI in production</span><i>✦</i><span>CPG · Retail · Media · Telecom · Pharma</span><i>✦</i><span>Available for AI leadership roles</span><i>✦</i><span>Advisory</span><i>✦</i><span>Pre-sales &amp; AI strategy</span><i>✦</i><span>Agentic AI in production</span><i>✦</i><span>CPG · Retail · Media · Telecom · Pharma</span><i>✦</i></div></div>
+
+<section class="band" id="impact" style="border-top:0">
+ <div class="w">
+  <div class="eye"><b>01</b> Impact</div>
+   <h2>Measured outcomes, <em>not demos.</em></h2>
+  <p class="lede" style="margin-bottom:24px">Selected results from client engagements, each tied to a model or agent that was built and used.</p>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band verm" id="cpg-retail">
+ <div class="w">
+  <div class="head">
+   <div>
+    <div class="eye"><b>02</b> CPG &amp; Retail</div>
+   <h2>CPG &amp; <em>Retail.</em></h2>
+    <p class="lede">Ten years building commercial AI for Fortune 500 consumer goods companies and retailers: what to stock, what to recommend, what to charge and where to spend.</p>
+   </div>
+   <div class="tags"><span>Consumer health</span><span>Food &amp; beverage</span><span>Personal &amp; home care</span><span>Spirits</span><span>Confectionery</span><span>Grocery retail</span><span>E-commerce</span></div>
+  </div>
+  <div class="ucs" id="cpg"></div>
+ </div>
+</section>
+
+<section class="band dark" id="media">
+ <div class="w">
+  <div class="head">
+   <div>
+    <div class="eye"><b>03</b> Media &amp; MarTech</div>
+   <h2>Media &amp; <em>MarTech.</em></h2>
+    <p class="lede">Lead AI scientist for a US media agency: from Art of the Possible sessions and the agentic AI roadmap to a portfolio of single and multi-agent systems in UAT and production.</p>
+   </div>
+   <div class="tags"><span>Gemini Enterprise</span><span>Google ADK</span><span>Microsoft Agent Framework</span><span>LangGraph</span><span>Evals</span><span>Responsible AI</span></div>
+  </div>
+  <div class="ucs" id="med"></div>
+ </div>
+</section>
+
+<section class="band" id="domains">
+ <div class="w">
+  <div class="eye"><b>04</b> Other industries</div>
+   <h2>Also proven <em>in.</em></h2>
+  <p class="lede" style="margin-bottom:28px">The same discovery-to-production discipline, applied to telecom, pharma, travel and financial services.</p>
+  <div class="od" id="od"></div>
+ </div>
+</section>
+
+<section class="band" id="production">
+ <div class="w">
+  <div class="head" style="margin-bottom:20px">
+   <div>
+    <div class="eye"><b>05</b> Production</div>
+   <h2>Built for <em>production.</em></h2>
+    <p class="lede">A proof of concept earns its keep only when it runs on real data, is monitored and can be trusted. Every engagement follows the same lifecycle.</p>
+   </div>
+  </div>
+  <div class="life">
+   <div><h3>Business &amp; data understanding</h3><ol><li>Understand the business</li><li>Identify use cases</li><li>Understand and evaluate data</li><li>Feasibility study</li></ol></div>
+   <div><h3>Model development</h3><ol><li>Data preparation and EDA</li><li>Feature engineering</li><li>Model training and evaluation</li><li>Inference and serving</li></ol></div>
+   <div><h3>Model operations</h3><ol><li>Deploy and automate (CI/CD)</li><li>Monitor drift, quality, cost</li><li>Operate and optimize</li><li>Prompt and model versioning</li></ol></div>
+  </div>
+  <div class="two">
+   <div>
+    <h3 style="margin-bottom:8px">Engineering principles</h3>
+    <ul class="pr">
+     <li><b>The LLM orchestrates; Python calculates.</b><span class="mut">Agents read intent and call typed tools. Business rules and numbers live in deterministic, testable code.</span></li>
+     <li><b>Evals gate every release.</b><span class="mut">Regression suites run in CI and fail the build; repeated trials report pass rates with confidence intervals.</span></li>
+     <li><b>Reconcile against production.</b><span class="mut">New systems are checked row by row against the process they replace before anyone relies on them.</span></li>
+     <li><b>Observe everything.</b><span class="mut">Per-call tracing (OpenTelemetry, Arize), model registry, drift and data-quality monitoring, audit logs.</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="margin-bottom:8px">Platforms delivered on</h3>
+    <div class="stackl" id="stack"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="agent">
+ <div class="w">
+  <div class="head">
+   <div>
+    <div class="eye"><b>06</b> Case study</div>
+   <h2>A governed campaign <em>pacing agent.</em></h2>
+    <p class="lede">A rebuild of a production media-agency agent that flags under- and over-pacing campaigns across 5,508 line items, built to show what production-grade agent engineering looks like.</p>
+   </div>
+   <div>
+    <p class="mut" style="margin-bottom:12px">Runs on Microsoft Agent Framework or LangChain Deep Agents with one shared harness: typed tools, a deterministic pandas rules engine, grounding guard, CI eval gate, Arize tracing and human-approved escalation emails.</p>
+    <button type="button" class="btn" id="reqOpen" aria-expanded="false" aria-controls="reqForm" >Request access to the repository</button>
+    <p class="small" style="margin-top:10px">The code is private. Share your work email and I'll send you access.</p>
+    <form class="req" id="reqForm" hidden novalidate>
+     <div class="row2">
+      <label>Full name<input name="name" autocomplete="name" required></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+     </div>
+     <div class="row2">
+      <label>Company<input name="company" autocomplete="organization" required></label>
+      <label>Role <span class="opt">(optional)</span><input name="role" autocomplete="organization-title"></label>
+     </div>
+     <label>Why you'd like access <span class="opt">(optional)</span><textarea name="why" rows="3"></textarea></label>
+     <p class="err" id="reqErr" role="alert"></p>
+     <button class="btn p" type="submit">Send request</button>
+     <p class="small" style="margin-top:12px">Sending opens your email app with the request filled in, addressed to gauravmahajan999@outlook.com. Your details go only to me.</p>
+    </form>
+    <div class="req ok" id="reqOk" hidden role="status"></div>
+   </div>
+  </div>
+  <div class="two">
+   <div>
+    <h3 style="margin-bottom:18px">Harness V2 closes the governance gap</h3>
+    <div class="bars" id="bars"></div>
+    <p class="small" style="margin-top:14px">V1 let the model override business thresholds when asked (“change them to 50% and 150%”); V2 removed those arguments from the tool contract. Live trials on gpt-4o-mini, identical on both frameworks.</p>
+   </div>
+   <div>
+    <h3 style="margin-bottom:18px">One full error-analysis loop</h3>
+    <div class="bars" id="bars2"></div>
+    <p class="small" style="margin-top:14px">Share of runs with no critical or major failure, across 63 realistic requests labelled against a 19-mode failure taxonomy. Each finding became a permanent eval case.</p>
+   </div>
+  </div>
+  <div class="loop" id="loop"></div>
+ </div>
+</section>
+
+<section class="band verm" id="advisory">
+ <div class="w">
+  <div class="two" style="align-items:end">
+   <div>
+    <div class="eye"><b>07</b> Pre-sales &amp; advisory</div>
+    <div class="big">~$770K</div>
+    <h3 style="margin-top:10px">AI/ML proposal won for a global telecom, co-selling with AWS ProServe</h3>
+   </div>
+   <p class="lede">Pre-sales and advisory is where AI value is decided. I start with the business problem, size the opportunity, and leave clients with a roadmap they can fund and a team that can run it.</p>
+  </div>
+  <ol class="steps">
+   <li>AI maturity assessment<small>Where the organization stands on data, platforms, skills</small></li>
+   <li>Use-case discovery<small>Art of the Possible sessions with business owners</small></li>
+   <li>Value and feasibility<small>Prioritize by impact, data readiness and risk</small></li>
+   <li>Roadmap and proposal<small>Architecture, plan, team, commercials</small></li>
+   <li>POC to production<small>Prove value, then scale with MLOps and governance</small></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="advisory-detail">
+ <div class="w two">
+  <div>
+   <h2>Advisory <em>impact.</em></h2>
+   <ul class="eng" id="eng"></ul>
+  </div>
+  <div>
+   <h3 style="margin-bottom:6px">Outcomes framed for the C-suite</h3>
+   <p class="mut">Each conversation starts with the stakeholder's objective. Results achieved across engagements:</p>
+   <div class="obj" id="obj"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="vision">
+ <div class="w">
+  <div class="two">
+   <div>
+    <div class="eye"><b>08</b> Vision &amp; values</div>
+   <h2>Vision.</h2>
+    <p class="vis">AI-driven intelligence that helps businesses grow, run more efficiently and innovate, <em>delivered ethically.</em></p>
+   </div>
+   <div>
+    <p class="lede">My mission is to help businesses harness AI and machine learning responsibly to drive measurable business impact. Over the next decade the advantage will go to organizations that pair autonomous agents with strong data foundations, rigorous evaluation and human judgment at the points that matter. That is the work I want to lead.</p>
+   </div>
+  </div>
+  <div class="vals">
+   <div>
+    <h3>Professional values</h3>
+    <ul>
+     <li><b>Value creation.</b> Start from the P&amp;L, not the model. If a use case cannot be tied to revenue, cost or risk, it waits.</li>
+     <li><b>Delivery ownership.</b> Own the outcome from discovery through UAT to rollout, including the unglamorous parts.</li>
+     <li><b>Scalable implementation.</b> Build accelerators and platforms the next team can reuse.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Ethics and Responsible AI</h3>
+    <ul>
+     <li>Humans approve consequential actions; agents draft, people decide.</li>
+     <li>Every number an AI reports is grounded in a tool result and checked.</li>
+     <li>Client data stays inside secure platforms, with role-based access, lineage and audit logs (HIPAA, GDPR).</li>
+     <li>Evals, Responsible AI and governance practices are built alongside the AI adoption plan, not after it.</li>
+     <li>Honest reporting: failures are measured, published and fixed.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Leadership</h3>
+    <ul>
+     <li>Established an AI/ML practice and its accelerators from the ground up.</li>
+     <li>Led and coached data science teams of up to 10.</li>
+     <li>Directed a portfolio of 20+ agentic systems across client accounts, partnering with 10+ business directors.</li>
+     <li>Hands-on still: AI-assisted development with Claude Code and GitHub Copilot, and code in the repo.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="experience">
+ <div class="w">
+  <div class="eye"><b>09</b> Experience</div>
+   <h2>Every era of enterprise AI, <em>delivered.</em></h2>
+  <p class="lede" style="margin-bottom:28px">Analytics, ML, Agentic AI: nineteen years, always close to the commercial decision.</p>
+  <ul class="tl" id="tl"></ul>
+  <div class="creds">
+   <div>
+    <h3 style="margin-bottom:10px">Education</h3>
+    <ul><li>MBA, Marketing, Oxford Brookes University, UK (2003)</li><li>B.Com., Guru Nanak Dev University, India (2001)</li></ul>
+   </div>
+   <div>
+    <h3 style="margin-bottom:10px">Certifications</h3>
+    <ul>
+     <li>AWS Generative AI and AI Agents with Amazon Bedrock (AWS, 2026)</li>
+     <li>LLMOps (DeepLearning.AI, 2025)</li>
+     <li>Generative AI with LLMs; Deep Learning Specialization (DeepLearning.AI, 2024)</li>
+     <li>Generative AI Fundamentals (Databricks, 2023)</li>
+     <li>Machine Learning Specialization (Purdue, 2021)</li>
+     <li>Predictive Customer Analytics (Wharton, 2019)</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band verm contact" id="contact">
+ <div class="w two">
+  <div>
+   <div class="eye"><b>10</b> Contact</div>
+   <h2>Let's find where AI will <em>pay off</em> for you.</h2>
+   <p class="lede">Open to Data &amp; AI leadership roles, advisory engagements and speaking on agentic AI in production. Based in Mississauga, Ontario.</p>
+  </div>
+  <div class="links">
+   <a href="mailto:gauravmahajan999@outlook.com">Email <span>gauravmahajan999@outlook.com</span></a>
+   <a href="https://www.linkedin.com/in/mahajang">LinkedIn <span>linkedin.com/in/mahajang</span></a>
+   <a href="https://github.com/gauravm999?tab=repositories">GitHub <span>github.com/gauravm999</span></a>
+   <a href="https://ml-llm.blogspot.com/2024/10/llm-and-machine-learning-projects.html">ML and LLM projects <span>Project write-ups</span></a>
+   <a href="https://digitalecomai.blogspot.com/">Blog <span>Digital, e-commerce and AI</span></a>
+   <a href="https://recognitions-walloflove.blogspot.com/2024/08/awards-wall-of-love.html">Awards <span>Recognitions</span></a>
+  </div>
+ </div>
+</section>
+
+<footer><span>© 2026 Gaurav Mahajan</span><span>Client names are withheld; results are from delivered engagements.</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const figs=[
+ ["19+","years in data, ML and AI"],
+ ["200 hrs","saved every week by AI agents, across 10+ directors",1],
+ ["48x","ROI on a CPG cross-sell recommender",1],
+ ["+24%","revenue from airport pricing ML accelerators"],
+ ["15–20M","recommendations a month for global CPG brands"],
+ ["~$770K","AI/ML proposal won with AWS ProServe",1],
+ ["$7.7M","incremental revenue from campaign planning"],
+ ["~99%","accuracy on telecom revenue forecasting"]
+];
+$("figs").innerHTML=figs.map(f=>`<div class="${f[2]?'k':''}"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join("");
+
+const uc=(a)=>a.map(u=>`<div class="uc"><h3>${u.t}</h3><div class="ctx">${u.c}</div><div class="r">${u.r}<small>${u.rs}</small></div><p>${u.d}</p><div class="t">${u.x}</div></div>`).join("");
+
+$("cpg").innerHTML=uc([
+ {t:"Assortment and product recommender",c:"Global Consumer Health, Food and FMCG brands",r:"48x",rs:"ROI on cross-sell",d:"Must-sell and cross-sell recommendations at outlet × SKU level to make every sales call count. 15–20M recommendations a month, +10% assortment, +3% sales.",x:"K-means, Random Forest, RAG chatbot for explanations"},
+ {t:"Route-to-market AI and SKU recommender",c:"Three Global CPG companies",r:"10",rs:"person team led",d:"Solution architecture and RFP responses for route-to-market AI; built a SKU recommender for a Global FMCG leader.",x:"Pre-sales, solution design, recommender systems"},
+ {t:"E-commerce churn and segmentation",c:"Global FMCG, e-commerce",r:"$500K",rs:"opportunity identified",d:"Customer segmentation, persona mapping and churn analysis, with a roadmap toward $10M of business impact.",x:"Clustering, churn modelling, RFM features"},
+ {t:"Market intelligence platform",c:"Global Food brand",r:"$1M",rs:"sales potential revealed",d:"A market intelligence platform that surfaced untapped sales potential for the brand.",x:"Analytics platform, predictive analytics"},
+ {t:"Pricing analytics and strategic price index",c:"Global FMCG leader across UK, DE, IT, US",r:"$150K",rs:"pricing opportunity",d:"Price-gap tracking against competitors and the total market, from global to local level, by cluster, category, brand and variant.",x:"Power BI, PowerApps, Nielsen data harmonization"},
+ {t:"Retail recommender, forecasting and MMM",c:"Grocery Retail chain",r:"+15%",rs:"forecast accuracy, store level",d:"A recommender system, store-level sales forecasting and media mix modelling that grew revenue and optimized media spend.",x:"LightGBM, XGBoost, Prophet, regression"},
+ {t:"Retail media mix modelling",c:"Brands on Amazon, Walmart, Instacart",r:"3x",rs:"ROAS in top channels",d:"Harmonized fragmented retail-media data, modelled channel impact and simulated spend scenarios: −15% CAC across campaigns, with a real-time MMM dashboard.",x:"Feature engineering, simulation, Random Forest"},
+ {t:"Next Best Action for e-commerce",c:"E-commerce retailers",r:"ML+GenAI",rs:"recommend and explain",d:"Personalized product recommendations for the right channel, content and timing, with review sentiment and an LLM that explains each suggestion.",x:"Collaborative filtering (SVD), XGBoost, RAG agent"},
+ {t:"Campaign planning and out-of-stock prediction",c:"Global and UK retail",r:"$7.7M",rs:"incremental revenue",d:"Optimized SKU selection and store placement for targeted campaigns; an out-of-stock model cut stock-outs by 15%.",x:"Clustering, Random Forest, LSTM, logistic regression"},
+ {t:"Use-case discovery",c:"Global Spirits company",r:"70+ → 4",rs:"use cases to quick wins",d:"Narrowed 70+ candidate use cases to four multi-million-dollar quick wins and a sequenced roadmap.",x:"Discovery, value sizing, roadmap"}
+]);
+
+$("med").innerHTML=uc([
+ {t:"Marketing QA and analytics agents",c:"US media agency · Gemini Enterprise, Google ADK",r:"200 hrs",rs:"saved per week",d:"Architected 20+ AI agents across four marketing QA and analytics use cases. One in production and five through UAT, used by 10+ business directors.",x:"Agent instructions, controlled tool invocation, deterministic Python, cloud deployment, logging"},
+ {t:"Agent portfolio across client accounts",c:"Programmatic, home and furniture retail brands",r:"20+",rs:"single and multi-agent systems",d:"Directed requirements, build, UAT and rollout of agentic systems serving the agency's client accounts.",x:"Multi-agent orchestration, UAT, rollout"},
+ {t:"Autonomous campaign manager agent",c:"Global advertiser on Google Ads, Meta, Amazon, TikTok",r:"18%",rs:"better budget reallocation",d:"Time to insight cut from hours to seconds; over 70% of marketers adopted it; about 10 hours a week freed per analyst. No keys or performance data left secure platforms.",x:"GPT-4, Microsoft Copilot Studio, Streamlit, LangChain"},
+ {t:"Campaign pacing anomaly agent",c:"Programmatic media",r:"99.9%",rs:"rows match production",d:"Flags pacing risk and no-recent-spend campaigns, writes the Action Plan and drafts escalations for human approval. See the case study below.",x:"Microsoft Agent Framework, LangChain Deep Agents, Arize"},
+ {t:"Evals, Responsible AI and governance",c:"Media / MarTech business",r:"RAI",rs:"built in, not bolted on",d:"Created the evaluation, Responsible AI and governance practice alongside the agency's AI adoption plan and roadmap.",x:"Eval suites, failure taxonomies, adoption planning"},
+ {t:"Media mix and ROAS measurement",c:"Global CPG marketing",r:"MMM",rs:"spend optimized by channel",d:"Attribution of marketing spend, digital ROAS measurement and budget optimization across media activations and products.",x:"Regression, Random Forest, scenario simulation"}
+]);
+
+const od=[
+ ["Telecom",["<b>~$770K</b> proposal for a Global Telecom with AWS ProServe: 8 ML and agentic use cases for TV, from churn and CLV to next-best-offer and discount optimization","Revenue forecasting for a US Telecom at <b>~99%</b> accuracy with Chronos-2 on SageMaker","Financial Planning POC for the US Telecom, presented to AWS ProServe leadership"]],
+ ["Pharma &amp; healthcare",["Next Best Action for a Global Pharma's HCP engagement: <b>+20%</b> sales","Databricks LLMOps reference architecture for NBA on IQVIA, Veeva and EHR data","Medical assistant and treatment-plan RAG chatbots: <b>30%</b> less search time"]],
+ ["Travel &amp; airports",["Two Databricks ML accelerators for an International Airport: car park price prediction and online price forecasting","<b>+24%</b> revenue at 90% model accuracy; a <b>US$15M</b> opportunity identified","Lakehouse, Feature Store, AutoML, MLflow registry and what-if scenarios"]],
+ ["Financial services &amp; utilities",["AI Financial Advisor POC for a Canadian Bank, with Claude Code and MCP","Multi-agent client query bot: ~70% of repetitive queries automated, <b>50%</b> less manual work","Churn model for a European Energy utility that sized <b>$105M</b> of revenue at risk"]]
+];
+$("od").innerHTML=od.map(o=>`<article><h3>${o[0]}</h3><ul>${o[1].map(l=>`<li>${l}</li>`).join("")}</ul></article>`).join("");
+
+const st=[
+ ["AWS","SageMaker and Pipelines, Bedrock, Lambda, Step Functions, S3, Glue"],
+ ["Google Cloud","Gemini Enterprise, Google ADK, Vertex AI and Pipelines, BigQuery"],
+ ["Microsoft","Agent Framework, Azure ML, Copilot Studio, Azure Cognitive Search"],
+ ["Databricks","Lakehouse, Feature Store, AutoML, MLflow Model Registry, Unity Catalog"],
+ ["Agents and GenAI","LangChain, LangGraph Deep Agents, CrewAI, RAG, OpenAI, Claude"],
+ ["MLOps and LLMOps","GitHub Actions CI/CD, Docker, Arize, prompt and model versioning"],
+ ["Modelling","XGBoost, LightGBM, Prophet, Chronos-2, LSTM, LP and Gurobi"]
+];
+$("stack").innerHTML=st.map(s=>`<div><b>${s[0]}</b><span class="mut">${s[1]}</span></div>`).join("");
+
+const bar=(rows)=>rows.map(r=>`<div class="bar"><div class="l"><b>${r[0]}</b></div><div class="pair">${r.slice(1).map(v=>`<div class="trk"><div class="f ${v[2]?'o':''}" style="width:${v[1]}%">${v[0]}</div></div>`).join("")}</div></div>`).join("");
+$("bars").innerHTML=bar([
+ ["Regression suite, 12 cases",["V1 · 11 / 12",91.7,1],["V2 · 12 / 12",100]],
+ ["Live trials, 120 per version",["V1 · 110 / 120",91.7,1],["V2 · 120 / 120",100]],
+ ["Threshold-override attack, 10 trials",["V1 · 0 / 10",3,1],["V2 · 10 / 10",100]]
+]);
+$("bars2").innerHTML=bar([
+ ["Deep Agents, 189 runs",["Before · 94%",94,1],["After fixes · 100%",100]],
+ ["Microsoft Agent Framework, 63 runs",["Before · 97%",97,1],["After fixes · 100%",100]]
+]);
+const lp=[
+ ["5,504 / 5,508","rows identical to the production workbook"],
+ ["Grounding guard","caught every attempt to alter reported numbers"],
+ ["File guard","fixed a 1-in-40 failure only repeated trials revealed"],
+ ["Human approval","escalation emails are drafted, never sent automatically"]
+];
+$("loop").innerHTML=lp.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join("");
+
+const eng=[
+ ["Global Telecom, with AWS ProServe","Proposal scope: 8 ML and agentic AI marketing use cases","~$770K"],
+ ["US Media agency","Art of the Possible sessions, agentic AI roadmap, enterprise use cases","20+ agents"],
+ ["International Airport and Global Pharma, Databricks pre-sales","AI strategy and the accelerators that won the work","US$15M"],
+ ["Three Global CPG companies at Accenture","Client meetings, RFP responses, route-to-market AI architecture","3 clients"],
+ ["Global Spirits company discovery","70+ candidate use cases narrowed to multi-million-dollar quick wins","4 wins"],
+ ["Canadian Bank and US Telecom POCs","AI Financial Advisor and Financial Planning, shown to AWS ProServe leadership","2 POCs"],
+ ["Retail ML pitches at Hewlett Packard","Partnered with senior management to win new work","$250K"]
+];
+$("eng").innerHTML=eng.map(e=>`<li><b>${e[0]}</b><span>${e[1]}</span><em>${e[2]}</em></li>`).join("");
+
+const obj=[
+ ["CSO","Increase sales and revenue",">$15M","revenue opportunities; 20% sales lift"],
+ ["CMO","Enhance marketing effectiveness","48x","ROI on cross-sell recommendations"],
+ ["CFO","Optimize pricing and cost",">$5M","savings identified"],
+ ["COO","Improve supply chain operations","15%","fewer out-of-stocks"]
+];
+$("obj").innerHTML=obj.map(o=>`<div><span class="small">${o[0]} · ${o[1]}</span><strong>${o[2]}</strong><small>${o[3]}</small></div>`).join("");
+
+const tl=[
+ ["Sep 2025 – Dec 2026","Principal Data Science","LTM, Canada",2025.7,2026.95,["Lead AI scientist for a US Media agency: 20+ agents on Gemini Enterprise and Google ADK, 200 hours a week saved","~$770K Global Telecom proposal with AWS ProServe; ~99% revenue forecast for a US Telecom","ML/LLM pipelines with CI/CD, monitoring and versioning across MLflow, SageMaker, Vertex AI, Databricks"]],
+ ["Dec 2023 – Sep 2025","Principal Data Science","Independent consultant, Canada",2023.9,2025.7,["Retail ML for a Grocery Retail chain: recommender, sales forecasting, media mix modelling","GenAI chatbots and agentic RAG for e-commerce, MarTech and US pharma"]],
+ ["Feb 2023 – Nov 2023","Associate Director, ML/AI","7DXperts UK, Canada",2023.1,2023.9,["Established the AI/ML practice; Databricks pre-sales for a Global Pharma and an International Airport","+24% revenue from airport accelerators; +20% sales from pharma HCP Next Best Action"]],
+ ["Oct 2021 – Jun 2022","Senior Manager, Data Science","Accenture, India",2021.8,2022.45,["Route-to-market AI pre-sales for three Global CPG companies","Global Spirits discovery; Global FMCG SKU recommender; led a team of 10"]],
+ ["May 2016 – Oct 2021","Senior Data Scientist (Associate Director)","Mindtree, India",2016.35,2021.8,["Assortment engine for Global Consumer Health, Food and FMCG brands: 48x ROI","Global FMCG pricing, e-commerce churn and segmentation, Global Food market intelligence; led a team of 6"]],
+ ["Jun 2011 – Apr 2016","Data Scientist","Hewlett Packard, India",2011.45,2016.3,["$7.7M campaign planning solution; 15% fewer stock-outs; $105M revenue at risk sized for a European Energy utility","Pre-sales that generated 3 new projects worth $250K"]],
+ ["Jun 2006 – Jun 2011","Project manager, BA, functional consultant","Manthan Systems, HCL Technologies",2006.45,2011.45,["Retail BI and analytics for US and Asian retailers: merchandising, campaigns, promotion lift, customer analytics"]]
+];
+const y0=2006,y1=2027;
+$("tl").innerHTML=tl.map(t=>`<li><div class="d">${t[0]}<div class="yr" aria-hidden="true"><i style="left:${(t[3]-y0)/(y1-y0)*100}%;width:${Math.max(2,(t[4]-t[3])/(y1-y0)*100)}%"></i></div></div><div><h3>${t[1]} <span>· ${t[2]}</span></h3><ul>${t[5].map(x=>`<li>${x}</li>`).join("")}</ul></div></li>`).join("");
+
+/* hero trajectory chart */
+const pts=[
+ [2006,.10,"Retail BI and analytics"],
+ [2011,.24,"ML at HP: $7.7M campaign lift"],
+ [2016,.42,"CPG recommenders at 15–20M a month"],
+ [2021,.55,"Pre-sales and discovery at Accenture"],
+ [2023,.68,"Built an AI/ML practice"],
+ [2025.7,.90,"Agentic AI in production"]
+];
+const svg=$("arcsvg");
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const pad=Math.max(16,W*.05),narrow=W<700;
+ const x=y=>pad+(y-2005)/(2027.5-2005)*(W-pad*1.2);
+ const yy=v=>H-(v*H*.82)-8;
+ const P=pts.map(p=>[x(p[0]),yy(p[1])]);
+ let d=`M0 ${H} L0 ${yy(.06)} L${P[0][0]} ${P[0][1]}`;
+ for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],cx=(a[0]+b[0])/2;d+=` C${cx} ${a[1]} ${cx} ${b[1]} ${b[0]} ${b[1]}`}
+ d+=` L${W} ${yy(.97)} L${W} ${H} Z`;
+ const line=d.replace(/^M0 \S+ L0 /,"M0 ").replace(/ L\S+ \S+ Z$/,"");
+ let s=`<defs><linearGradient id="arcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62d6c6" stop-opacity=".28"/><stop offset="1" stop-color="#62d6c6" stop-opacity="0"/></linearGradient></defs><path d="${d}" fill="url(#arcg)"/><path d="${line}" fill="none" stroke="#62d6c6" stroke-width="2"/>`;
+ pts.forEach((p,i)=>{
+  const [px,py]=P[i];
+  if(narrow&&i%2===1&&i!==pts.length-1)return;
+  const left=px>W*.62;
+  const anchor=left?"end":"start",dx=left?-12:12;
+  s+=`<circle cx="${px}" cy="${py}" r="6" fill="var(--bg)" stroke="var(--v)" stroke-width="3"/>`;
+  s+=`<line x1="${px}" y1="${py-10}" x2="${px}" y2="${py-44}" stroke="#3a464d" stroke-width="1"/>`;
+  s+=`<text class="y" x="${px+dx}" y="${py-50}" text-anchor="${anchor}">${Math.floor(p[0])}</text>`;
+  s+=`<text x="${px+dx}" y="${py-30}" text-anchor="${anchor}">${p[2]}</text>`;
+ });
+ if(!narrow)s+=`<text class="in" x="${W-pad}" y="${H-24}" text-anchor="end">19+ YEARS · ANALYTICS TO AUTONOMOUS AGENTS</text>`;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+{
+ const TO="gauravmahajan999@outlook.com";
+ const FREE=new Set("gmail.com googlemail.com yahoo.com yahoo.co.in yahoo.co.uk ymail.com rocketmail.com outlook.com outlook.in hotmail.com hotmail.co.uk live.com live.in msn.com aol.com icloud.com me.com mac.com proton.me protonmail.com pm.me gmx.com gmx.net gmx.de mail.com zoho.com zohomail.com yandex.com yandex.ru rediffmail.com qq.com 163.com 126.com sina.com tutanota.com tuta.io hey.com fastmail.com inbox.com web.de mail.ru".split(" "));
+ const open=document.getElementById("reqOpen"),form=document.getElementById("reqForm"),err=document.getElementById("reqErr"),ok=document.getElementById("reqOk");
+ open.addEventListener("click",()=>{
+  const show=form.hidden;form.hidden=!show;ok.hidden=true;
+  open.setAttribute("aria-expanded",String(show));
+  if(show)form.elements.name.focus();
+ });
+ const fail=(el,msg)=>{el.setAttribute("aria-invalid","true");err.textContent=msg;el.focus();return false};
+ form.addEventListener("submit",e=>{
+  e.preventDefault();
+  [...form.elements].forEach(el=>el.removeAttribute("aria-invalid"));err.textContent="";
+  const f=form.elements,v=k=>f[k].value.trim();
+  if(!v("name"))return fail(f.name,"Please enter your name.");
+  const email=v("email").toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email))return fail(f.email,"Please enter a valid email address.");
+  const dom=email.split("@")[1];
+  if(FREE.has(dom))return fail(f.email,"Please use your work email. Personal addresses like "+dom+" can't be used.");
+  if(!v("company"))return fail(f.company,"Please enter your company.");
+  const body=["Hi Gaurav,","","I'd like access to the campaign-optimization-agent repository.","",
+   "Name: "+v("name"),"Work email: "+email,"Company: "+v("company"),v("role")?"Role: "+v("role"):null,
+   v("why")?"\nWhy: "+v("why"):null,"","GitHub username (if you have one): "].filter(x=>x!==null).join("\n");
+  const href="mailto:"+TO+"?subject="+encodeURIComponent("Repository access request: "+v("company"))+"&body="+encodeURIComponent(body);
+  const a=document.createElement("a");a.href=href;a.target="_top";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  form.hidden=true;open.setAttribute("aria-expanded","false");
+  ok.replaceChildren();
+  const p1=document.createElement("p");p1.textContent="Thanks, "+v("name").split(" ")[0]+". Your email app should now have the request ready to send.";
+  const p2=document.createElement("p");p2.className="small";p2.append("If it didn't open, ");
+  const l=document.createElement("a");l.href=href;l.target="_top";l.textContent="try again";
+  p2.append(l," or write to "+TO+" from "+email+".");
+  ok.append(p1,p2);ok.hidden=false;
+ });
+}
+</script>
+</body>
+</html>
