@@ -159,7 +159,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v);outline-offset:3
 
 /* presales */
 .big{font:600 clamp(72px,10.5vw,148px)/.9 var(--serif);font-style:normal;color:var(--v);letter-spacing:-.03em}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:40px 0 0;padding:0;list-style:none;counter-reset:s;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:40px 0 0;padding:0;list-style:none;counter-reset:s;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .steps li{counter-increment:s;padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:500 21px/1.2 var(--serif)}
 .steps li::before{content:"0" counter(s);display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--v);margin-bottom:10px}
 .steps li small{display:block;font:400 14px/1.5 "Geist",sans-serif;color:var(--mut);margin-top:8px}
@@ -391,16 +391,19 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font:500 11px
    <div>
     <div class="eye"><b>07</b> Pre-sales &amp; advisory</div>
     <div class="big">~$770K</div>
-    <h3 style="margin-top:10px">AI/ML proposal won for a global telecom, co-selling with AWS ProServe</h3>
+    <h3 style="margin-top:10px">ML and agentic AI proposal won for a Global Telecom, co-selling with AWS ProServe</h3>
    </div>
-   <p class="lede">Pre-sales and advisory is where AI value is decided. I start with the business problem, size the opportunity, and leave clients with a roadmap they can fund and a team that can run it.</p>
+   <p class="lede">Eight ML and agentic AI use cases scoped for the client's TV business: predictive models score every customer, and agents turn those scores into the right offer, channel, timing and discount. I start with the business problem, size the opportunity, and leave clients with a roadmap they can fund and a team that can run it.</p>
   </div>
   <ol class="steps">
-   <li>AI maturity assessment<small>Where the organization stands on data, platforms, skills</small></li>
-   <li>Use-case discovery<small>Art of the Possible sessions with business owners</small></li>
-   <li>Value and feasibility<small>Prioritize by impact, data readiness and risk</small></li>
-   <li>Roadmap and proposal<small>Architecture, plan, team, commercials</small></li>
-   <li>POC to production<small>Prove value, then scale with MLOps and governance</small></li>
+   <li>TV churn prediction &#43; retention<small>Predict which TV customers are likely to leave and target retention before they do.</small></li>
+   <li>TV upgrade propensity &#43; live wave<small>Score upgrade likelihood and feed the highest-propensity customers into live campaign waves.</small></li>
+   <li>Offer eligibility / suppression<small>Decide who should receive an offer, and suppress those who shouldn't.</small></li>
+   <li>BSI closed-loop activation<small>Activate the insights in market and feed response data back to improve the models.</small></li>
+   <li>CLV &#43; value segmentation<small>Estimate customer lifetime value and segment customers by value to focus spend.</small></li>
+   <li>Next-best-offer for TV<small>Recommend the right TV offer for each customer.</small></li>
+   <li>Best channel / send time<small>Choose where and when to reach each customer.</small></li>
+   <li>Personalized discount optimization<small>Find the right discount for each customer, protecting margin while still converting.</small></li>
   </ol>
  </div>
 </section>
@@ -519,7 +522,7 @@ const figs=[
  ["48x","ROI on a CPG cross-sell recommender",1],
  ["+24%","revenue from airport pricing ML accelerators"],
  ["15–20M","recommendations a month for global CPG brands"],
- ["~$770K","AI/ML proposal won with AWS ProServe",1],
+ ["~$770K","ML and agentic AI proposal won with AWS ProServe",1],
  ["$7.7M","incremental revenue from campaign planning"],
  ["~99%","accuracy on telecom revenue forecasting"]
 ];
