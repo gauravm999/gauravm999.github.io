@@ -263,6 +263,7 @@ dialog.lb .cap{display:flex;justify-content:space-between;align-items:center;gap
 dialog.lb button{border-radius:6px;flex:0 0 auto;min-height:36px;padding:0 14px;background:none;border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}
 dialog.lb button:hover{border-color:var(--v);color:var(--v)}
 @media (min-width:1100px){.od{grid-template-columns:repeat(6,minmax(0,1fr))}.od article{grid-column:span 2}}
+.od .t{font:500 11px/1.6 var(--mono);letter-spacing:.06em;color:var(--faint);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 </style>
 </head>
 <body>
@@ -648,9 +649,9 @@ const od=[
  ["Travel &amp; airports",["Two Databricks ML accelerators for an International Airport: car park price prediction and online price forecasting","<b>+24%</b> revenue at 90% model accuracy; a <b>US$15M</b> opportunity identified","Lakehouse, Feature Store, AutoML, MLflow registry and what-if scenarios"],[["car-park-pricing","Car park price prediction and forecasting"]]],
  ["Wealth management",["AI Financial Advisor POC for a Canadian Bank, with Claude Code and MCP"],[["agentic-ai-financial-advisor","Agentic AI Financial Advisor"]]],
  ["Financial services",["Multi-agent client query bot: ~70% of repetitive queries automated, <b>50%</b> less manual work","Multi-agent reconciliation chatbot: reconciliation cut from days or hours to <b>minutes</b>, with LLM root-cause analysis of mismatches"],[["fs-client-query-chatbot","Client query multi-agent chatbot"],["fs-reconciliation-chatbot","Multi-agent financial reconciliation chatbot"]]],
- ["Utilities",["Customer churn model for a European Energy utility that sized <b>$105M</b> of revenue at risk"]]
+ ["Utilities",["Customer churn prediction model for a European Energy utility that sized <b>$105M</b> of revenue at risk"],null,"Logistic regression"]
 ];
-$("od").innerHTML=od.map(o=>`<article><h3>${o[0]}</h3><ul>${o[1].map(l=>`<li>${l}</li>`).join("")}</ul>${shots(o[2])}</article>`).join("");
+$("od").innerHTML=od.map(o=>`<article><h3>${o[0]}</h3><ul>${o[1].map(l=>`<li>${l}</li>`).join("")}</ul>${shots(o[2])}${o[3]?`<div class="t">${o[3]}</div>`:""}</article>`).join("");
 
 const st=[
  ["AWS","SageMaker and Pipelines, Bedrock, Lambda, Step Functions, S3, Glue"],
