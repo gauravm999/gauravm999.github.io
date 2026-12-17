@@ -246,6 +246,22 @@ background:none;border:1px solid var(--line);color:var(--mut);cursor:pointer;tra
 :root[data-theme="light"] .theme-t .sun{display:block}
 :root[data-theme="light"] .theme-t .moon{display:none}
 @media (max-width:899px){.theme-t{position:absolute;top:10px;right:max(5vw,16px);margin:0}nav .w{position:relative}}
+
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.shot{display:block;padding:0;margin:0;border:0;background:none;color:inherit;cursor:zoom-in;text-align:left}
+.shot i{display:block;border:1px solid var(--line);background:var(--soft);overflow:hidden;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .3s}
+.shot:hover img{transform:scale(1.04)}
+.shot:hover i{border-color:var(--v)}
+.shot:hover span{color:var(--v)}
+.shot span{display:block;margin-top:7px;font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.od .shots{margin-top:14px}
+dialog.lb{max-width:min(1400px,94vw);max-height:94vh;width:fit-content;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+dialog.lb::backdrop{background:rgba(0,0,0,.82)}
+dialog.lb img{display:block;max-width:100%;max-height:calc(94vh - 64px);width:auto;margin:0 auto;background:#fff}
+dialog.lb .cap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+dialog.lb button{flex:0 0 auto;min-height:36px;padding:0 14px;background:none;border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}
+dialog.lb button:hover{border-color:var(--v);color:var(--v)}
 </style>
 </head>
 <body>
@@ -600,25 +616,26 @@ const figs=[
 ];
 $("figs").innerHTML=figs.map(f=>`<div class="${f[2]?'k':''}"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join("");
 
-const uc=(a)=>a.map(u=>`<div class="uc"><h3>${u.t}</h3><div class="ctx">${u.c}</div><div class="r">${u.r}<small>${u.rs}</small></div><p>${u.d}</p><div class="t">${u.x}</div></div>`).join("");
+const shots=s=>s?`<div class="shots">${s.map(([f,c])=>`<button class="shot" type="button" data-full="img/${f}.webp" data-cap="${c}" aria-label="Enlarge screenshot: ${c}"><i><img src="img/${f}-t.webp" alt="${c}" loading="lazy" decoding="async"></i><span>${c}</span></button>`).join("")}</div>`:"";
+const uc=(a)=>a.map(u=>`<div class="uc"><h3>${u.t}</h3><div class="ctx">${u.c}</div><div class="r">${u.r}<small>${u.rs}</small></div><p>${u.d}</p>${shots(u.s)}<div class="t">${u.x}</div></div>`).join("");
 
 $("cpg").innerHTML=uc([
- {t:"Assortment and product recommender",c:"Global Consumer Health, Food and FMCG brands",r:"48x",rs:"ROI on cross-sell",d:"Must-sell and cross-sell recommendations at outlet × SKU level to make every sales call count. 15–20M recommendations a month, +10% assortment, +3% sales.",x:"K-means, Random Forest, RAG chatbot for explanations"},
+ {t:"Assortment and product recommender",c:"Global Consumer Health, Food and FMCG brands",r:"48x",rs:"ROI on cross-sell",d:"Must-sell and cross-sell recommendations at outlet × SKU level to make every sales call count. 15–20M recommendations a month, +10% assortment, +3% sales.",x:"K-means, Random Forest, RAG chatbot for explanations",s:[["assortment-store-recs","Store × SKU recommendation output"],["assortment-rag-chatbot","RAG chatbot explaining recommendations"]]},
  {t:"Route-to-market AI and SKU recommender",c:"Three Global CPG companies",r:"10",rs:"person team led",d:"Solution architecture and RFP responses for route-to-market AI; built a SKU recommender for a Global FMCG leader.",x:"Pre-sales, solution design, recommender systems"},
- {t:"E-commerce churn and segmentation",c:"Global FMCG, e-commerce",r:"$500K",rs:"opportunity identified",d:"Customer segmentation, persona mapping and churn analysis, with a roadmap toward $10M of business impact.",x:"Clustering, churn modelling, RFM features"},
+ {t:"E-commerce churn and segmentation",c:"Global FMCG, e-commerce",r:"$500K",rs:"opportunity identified",d:"Customer segmentation, persona mapping and churn analysis, with a roadmap toward $10M of business impact.",x:"Clustering, churn modelling, RFM features",s:[["segmentation-model","K-means segmentation model"],["segment-profile","Customer segment profile"]]},
  {t:"Market intelligence platform",c:"Global Food brand",r:"$1M",rs:"sales potential revealed",d:"A market intelligence platform that surfaced untapped sales potential for the brand.",x:"Analytics platform, predictive analytics"},
  {t:"Pricing analytics and strategic price index",c:"Global FMCG leader across UK, DE, IT, US",r:"$150K",rs:"pricing opportunity",d:"Price-gap tracking against competitors and the total market, from global to local level, by cluster, category, brand and variant.",x:"Power BI, PowerApps, Nielsen data harmonization"},
  {t:"Retail recommender, forecasting and MMM",c:"Grocery Retail chain",r:"+15%",rs:"forecast accuracy, store level",d:"A recommender system, store-level sales forecasting and media mix modelling that grew revenue and optimized media spend.",x:"LightGBM, XGBoost, Prophet, regression"},
- {t:"Retail media mix modelling",c:"Brands on Amazon, Walmart, Instacart",r:"3x",rs:"ROAS in top channels",d:"Harmonized fragmented retail-media data, modelled channel impact and simulated spend scenarios: −15% CAC across campaigns, with a real-time MMM dashboard.",x:"Feature engineering, simulation, Random Forest"},
- {t:"Next Best Action for e-commerce",c:"E-commerce retailers",r:"ML+GenAI",rs:"recommend and explain",d:"Personalized product recommendations for the right channel, content and timing, with review sentiment and an LLM that explains each suggestion.",x:"Collaborative filtering (SVD), XGBoost, RAG agent"},
+ {t:"Retail media mix modelling",c:"Brands on Amazon, Walmart, Instacart",r:"3x",rs:"ROAS in top channels",d:"Harmonized fragmented retail-media data, modelled channel impact and simulated spend scenarios: −15% CAC across campaigns, with a real-time MMM dashboard.",x:"Feature engineering, simulation, Random Forest",s:[["retail-mmm","Retail MMM outputs and architecture"]]},
+ {t:"Next Best Action for e-commerce",c:"E-commerce retailers",r:"ML+GenAI",rs:"recommend and explain",d:"Personalized product recommendations for the right channel, content and timing, with review sentiment and an LLM that explains each suggestion.",x:"Collaborative filtering (SVD), XGBoost, RAG agent",s:[["nba-sentiment","Review sentiment with LLM explanation (illustrative)"]]},
  {t:"Campaign planning and out-of-stock prediction",c:"Global and UK retail",r:"$7.7M",rs:"incremental revenue",d:"Optimized SKU selection and store placement for targeted campaigns; an out-of-stock model cut stock-outs by 15%.",x:"Clustering, Random Forest, LSTM, logistic regression"},
  {t:"Use-case discovery",c:"Global Spirits company",r:"70+ → 4",rs:"use cases to quick wins",d:"Narrowed 70+ candidate use cases to four multi-million-dollar quick wins and a sequenced roadmap.",x:"Discovery, value sizing, roadmap"}
 ]);
 
 $("med").innerHTML=uc([
- {t:"Marketing QA and analytics agents",c:"US media agency · Gemini Enterprise, Google ADK",r:"200 hrs",rs:"saved per week",d:"Architected 20+ AI agents across four marketing QA and analytics use cases. One in production and five through UAT, used by 10+ business directors.",x:"Agent instructions, controlled tool invocation, deterministic Python, cloud deployment, logging"},
+ {t:"Marketing QA and analytics agents",c:"US media agency · Gemini Enterprise, Google ADK",r:"200 hrs",rs:"saved per week",d:"Architected 20+ AI agents across four marketing QA and analytics use cases. One in production and five through UAT, used by 10+ business directors.",x:"Agent instructions, controlled tool invocation, deterministic Python, cloud deployment, logging",s:[["pacing-agent-architecture","Pacing agent on Google ADK: architecture"]]},
  {t:"Agent portfolio across client accounts",c:"Programmatic, home and furniture retail brands",r:"20+",rs:"single and multi-agent systems",d:"Directed requirements, build, UAT and rollout of agentic systems serving the agency's client accounts.",x:"Multi-agent orchestration, UAT, rollout"},
- {t:"Autonomous campaign manager agent",c:"Global advertiser on Google Ads, Meta, Amazon, TikTok",r:"18%",rs:"better budget reallocation",d:"Time to insight cut from hours to seconds; over 70% of marketers adopted it; about 10 hours a week freed per analyst. No keys or performance data left secure platforms.",x:"GPT-4, Microsoft Copilot Studio, Streamlit, LangChain"},
+ {t:"Autonomous campaign manager agent",c:"Global advertiser on Google Ads, Meta, Amazon, TikTok",r:"18%",rs:"better budget reallocation",d:"Time to insight cut from hours to seconds; over 70% of marketers adopted it; about 10 hours a week freed per analyst. No keys or performance data left secure platforms.",x:"GPT-4, Microsoft Copilot Studio, Streamlit, LangChain",s:[["campaign-manager-agent","Copilot Studio and Streamlit agent"]]},
  {t:"Campaign pacing anomaly agent",c:"Programmatic media",r:"99.9%",rs:"rows match production",d:"Flags pacing risk and no-recent-spend campaigns, writes the Action Plan and drafts escalations for human approval. See the case study below.",x:"Microsoft Agent Framework, LangChain Deep Agents, Arize"},
  {t:"Evals, Responsible AI and governance",c:"Media / MarTech business",r:"RAI",rs:"built in, not bolted on",d:"Created the evaluation, Responsible AI and governance practice alongside the agency's AI adoption plan and roadmap.",x:"Eval suites, failure taxonomies, adoption planning"},
  {t:"Media mix and ROAS measurement",c:"Global CPG marketing",r:"MMM",rs:"spend optimized by channel",d:"Attribution of marketing spend, digital ROAS measurement and budget optimization across media activations and products.",x:"Regression, Random Forest, scenario simulation"}
@@ -626,11 +643,11 @@ $("med").innerHTML=uc([
 
 const od=[
  ["Telecom",["<b>~$770K</b> proposal for a Global Telecom with AWS ProServe: 8 ML and agentic use cases for TV, from churn and CLV to next-best-offer and discount optimization","Revenue forecasting for a US Telecom at <b>~99%</b> accuracy with Chronos-2 on SageMaker","Financial Planning POC for the US Telecom, presented to AWS ProServe leadership"]],
- ["Pharma &amp; healthcare",["Next Best Action for a Global Pharma's HCP engagement: <b>+20%</b> sales","Databricks LLMOps reference architecture for NBA on IQVIA, Veeva and EHR data","Medical assistant and treatment-plan RAG chatbots: <b>30%</b> less search time"]],
+ ["Pharma &amp; healthcare",["Next Best Action for a Global Pharma's HCP engagement: <b>+20%</b> sales","Databricks LLMOps reference architecture for NBA on IQVIA, Veeva and EHR data","Medical assistant and treatment-plan RAG chatbots: <b>30%</b> less search time"],[["hcp-nba-rag","HCP content recommendation via RAG"],["medical-chatbot","Medical assistant chatbot and RAG architecture"]]],
  ["Travel &amp; airports",["Two Databricks ML accelerators for an International Airport: car park price prediction and online price forecasting","<b>+24%</b> revenue at 90% model accuracy; a <b>US$15M</b> opportunity identified","Lakehouse, Feature Store, AutoML, MLflow registry and what-if scenarios"]],
- ["Financial services &amp; utilities",["AI Financial Advisor POC for a Canadian Bank, with Claude Code and MCP","Multi-agent client query bot: ~70% of repetitive queries automated, <b>50%</b> less manual work","Churn model for a European Energy utility that sized <b>$105M</b> of revenue at risk"]]
+ ["Financial services &amp; utilities",["AI Financial Advisor POC for a Canadian Bank, with Claude Code and MCP","Multi-agent client query bot: ~70% of repetitive queries automated, <b>50%</b> less manual work","Churn model for a European Energy utility that sized <b>$105M</b> of revenue at risk"],[["client-query-chatbot","Multi-agent client query chatbot"],["client-query-architecture","Client query chatbot architecture"]]]
 ];
-$("od").innerHTML=od.map(o=>`<article><h3>${o[0]}</h3><ul>${o[1].map(l=>`<li>${l}</li>`).join("")}</ul></article>`).join("");
+$("od").innerHTML=od.map(o=>`<article><h3>${o[0]}</h3><ul>${o[1].map(l=>`<li>${l}</li>`).join("")}</ul>${shots(o[2])}</article>`).join("");
 
 const st=[
  ["AWS","SageMaker and Pipelines, Bedrock, Lambda, Step Functions, S3, Glue"],
@@ -769,6 +786,13 @@ const ro=new ResizeObserver(draw);ro.observe(svg);
 const sync=()=>{const l=r.dataset.theme==="light";b.setAttribute("aria-label",l?"Switch to dark mode":"Switch to light mode");m.content=l?"#f6f3ec":"#0a0f14"};
 sync();
 b.addEventListener("click",()=>{r.dataset.theme=r.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}sync()});}
+</script>
+<dialog class="lb" id="lb" aria-label="Screenshot"><img alt=""><div class="cap"><span></span><button type="button">Close ✕</button></div></dialog>
+<script>
+{const d=document.getElementById("lb"),im=d.querySelector("img"),cp=d.querySelector(".cap span");
+document.addEventListener("click",e=>{const b=e.target.closest(".shot");if(!b)return;im.src=b.dataset.full;im.alt=b.dataset.cap;cp.textContent=b.dataset.cap;d.showModal()});
+d.querySelector("button").addEventListener("click",()=>d.close());
+d.addEventListener("click",e=>{if(e.target===d)d.close()});}
 </script>
 </body>
 </html>
