@@ -262,6 +262,7 @@ dialog.lb img{display:block;max-width:100%;max-height:calc(94vh - 64px);width:au
 dialog.lb .cap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 dialog.lb button{border-radius:6px;flex:0 0 auto;min-height:36px;padding:0 14px;background:none;border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}
 dialog.lb button:hover{border-color:var(--v);color:var(--v)}
+@media (min-width:1100px){.od{grid-template-columns:repeat(6,minmax(0,1fr))}.od article{grid-column:span 2}.od article:nth-child(n+4){grid-column:span 3}}
 </style>
 </head>
 <body>
@@ -351,7 +352,7 @@ dialog.lb button:hover{border-color:var(--v);color:var(--v)}
  <div class="w">
   <div class="eye"><b>04</b> Other industries</div>
    <h2>Also proven <em>in.</em></h2>
-  <p class="lede" style="margin-bottom:28px">The same discovery-to-production discipline, applied to telecom, pharma, travel and financial services.</p>
+  <p class="lede" style="margin-bottom:28px">The same discovery-to-production discipline, applied to telecom, pharma, travel, wealth management and financial services.</p>
   <div class="od" id="od"></div>
  </div>
 </section>
@@ -645,7 +646,8 @@ const od=[
  ["Telecom",["<b>~$770K</b> proposal for a Global Telecom with AWS ProServe: 8 ML and agentic use cases for TV, from churn and CLV to next-best-offer and discount optimization","Revenue forecasting for a US Telecom at <b>~99%</b> accuracy with Chronos-2 on SageMaker","Financial Planning POC for the US Telecom, presented to AWS ProServe leadership"]],
  ["Pharma &amp; healthcare",["Next Best Action for a Global Pharma's HCP engagement: <b>+20%</b> sales","Databricks LLMOps reference architecture for NBA on IQVIA, Veeva and EHR data","Medical assistant and treatment-plan RAG chatbots: <b>30%</b> less search time"],[["hcp-nba-rag","HCP content recommendation via RAG"],["medical-chatbot","Medical assistant chatbot and RAG architecture"]]],
  ["Travel &amp; airports",["Two Databricks ML accelerators for an International Airport: car park price prediction and online price forecasting","<b>+24%</b> revenue at 90% model accuracy; a <b>US$15M</b> opportunity identified","Lakehouse, Feature Store, AutoML, MLflow registry and what-if scenarios"],[["car-park-pricing","Car park price prediction and forecasting"]]],
- ["Financial services &amp; utilities",["AI Financial Advisor POC for a Canadian Bank, with Claude Code and MCP","Multi-agent client query bot: ~70% of repetitive queries automated, <b>50%</b> less manual work","Multi-agent reconciliation chatbot: reconciliation cut from days or hours to <b>minutes</b>, with LLM root-cause analysis of mismatches","Churn model for a European Energy utility that sized <b>$105M</b> of revenue at risk"],[["fs-client-query-chatbot","Client query multi-agent chatbot"],["fs-reconciliation-chatbot","Multi-agent financial reconciliation chatbot"]]]
+ ["Wealth management",["AI Financial Advisor POC for a Canadian Bank, with Claude Code and MCP"],[["advisor-copilot","Advisor Copilot demo (synthetic data)"]]],
+ ["Financial services &amp; utilities",["Multi-agent client query bot: ~70% of repetitive queries automated, <b>50%</b> less manual work","Multi-agent reconciliation chatbot: reconciliation cut from days or hours to <b>minutes</b>, with LLM root-cause analysis of mismatches","Churn model for a European Energy utility that sized <b>$105M</b> of revenue at risk"],[["fs-client-query-chatbot","Client query multi-agent chatbot"],["fs-reconciliation-chatbot","Multi-agent financial reconciliation chatbot"]]]
 ];
 $("od").innerHTML=od.map(o=>`<article><h3>${o[0]}</h3><ul>${o[1].map(l=>`<li>${l}</li>`).join("")}</ul>${shots(o[2])}</article>`).join("");
 
