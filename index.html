@@ -131,6 +131,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v);outline-offset:3
 .od b{color:var(--v);font-weight:600}
 
 /* production */
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin:8px 0 48px}
+.ops>div{padding:30px;display:flex;flex-direction:column;gap:16px}
+.ops>div+div{border-left:1px solid var(--line);background:var(--tint)}
+.ops .opt{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--v)}
+.ops h3{font-size:26px;margin:0}
+.ops>div>p{margin:0;font-size:15px}
+.ops ol{margin:0;padding-left:20px;font-size:15px;color:var(--mut)}
+.ops ol li{margin-bottom:4px}
+.ops .pr li b{font-size:19px}
+.ops .chips{margin-top:auto}
+.ops .chips li{font-size:13px;padding:6px 10px}
+@media (max-width:820px){.ops{grid-template-columns:1fr}.ops>div+div{border-left:0;border-top:1px solid var(--line)}}
 .life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin:8px 0 48px}
 .life div{padding:26px}
 .life div+div{border-left:1px solid var(--line)}
@@ -359,28 +371,48 @@ dialog.lb button:hover{border-color:var(--v);color:var(--v)}
    <div>
     <div class="eye"><b>05</b> Production</div>
    <h2>Built for <em>production.</em></h2>
-    <p class="lede">A proof of concept earns its keep only when it runs on real data, is monitored and can be trusted. Every engagement follows the same lifecycle.</p>
+    <p class="lede">A proof of concept earns its keep only when it runs on real data, is monitored and can be trusted. Predictive models and LLM agents need different operations, so each gets its own lifecycle.</p>
    </div>
   </div>
-  <div class="life">
-   <div><h3>Business &amp; data understanding</h3><ol><li>Understand the business</li><li>Identify use cases</li><li>Understand and evaluate data</li><li>Feasibility study</li></ol></div>
-   <div><h3>Model development</h3><ol><li>Data preparation and EDA</li><li>Feature engineering</li><li>Model training and evaluation</li><li>Inference and serving</li></ol></div>
-   <div><h3>Model operations</h3><ol><li>Deploy and automate (CI/CD)</li><li>Monitor drift, quality, cost</li><li>Operate and optimize</li><li>Prompt and model versioning</li></ol></div>
-  </div>
-  <div class="two">
+  <div class="ops">
    <div>
-    <h3 style="margin-bottom:8px">Engineering principles</h3>
+    <div class="opt">MLOps</div>
+    <h3>Predictive models, run as products</h3>
+    <p class="mut">Forecasting, propensity, pricing and recommender models that score millions of rows on a schedule and feed a commercial decision.</p>
+    <ol>
+     <li>Business, data and feasibility study</li>
+     <li>Data preparation, EDA and feature engineering</li>
+     <li>Train, validate and register models</li>
+     <li>Deploy batch and real-time inference with CI/CD</li>
+     <li>Monitor drift and data quality; retrain</li>
+    </ol>
     <ul class="pr">
-     <li><b>The LLM orchestrates; Python calculates.</b><span class="mut">Agents read intent and call typed tools. Business rules and numbers live in deterministic, testable code.</span></li>
-     <li><b>Evals gate every release.</b><span class="mut">Regression suites run in CI and fail the build; repeated trials report pass rates with confidence intervals.</span></li>
-     <li><b>Reconcile against production.</b><span class="mut">New systems are checked row by row against the process they replace before anyone relies on them.</span></li>
-     <li><b>Observe everything.</b><span class="mut">Per-call tracing (OpenTelemetry, Arize), model registry, drift and data-quality monitoring, audit logs.</span></li>
+     <li><b>Reconcile against production.</b><span class="mut">New models are checked row by row against the process they replace before anyone relies on them.</span></li>
+     <li><b>Registry and drift monitoring.</b><span class="mut">Every model is versioned, its inputs and accuracy watched, and retraining is triggered, not remembered.</span></li>
     </ul>
+    <ul class="chips"><li>SageMaker Pipelines</li><li>Vertex AI Pipelines</li><li>Azure ML</li><li>Databricks Feature Store</li><li>MLflow Model Registry</li><li>GitHub Actions</li><li>Docker</li></ul>
    </div>
    <div>
+    <div class="opt">LLMOps</div>
+    <h3>Agents and LLM apps, run with guardrails</h3>
+    <p class="mut">RAG assistants and multi-agent systems where the model reads intent and calls tools, and code makes the decisions.</p>
+    <ol>
+     <li>Use case, risk and data-access review</li>
+     <li>Design prompts, tools and retrieval</li>
+     <li>Build eval suites that gate every release</li>
+     <li>Deploy agents to managed runtimes</li>
+     <li>Trace, monitor cost and quality; version prompts and models</li>
+    </ol>
+    <ul class="pr">
+     <li><b>The LLM orchestrates; Python calculates.</b><span class="mut">Business rules and numbers live in deterministic, testable code, not in the prompt.</span></li>
+     <li><b>Evals gate every release.</b><span class="mut">Regression suites run in CI and fail the build; repeated trials report pass rates with confidence intervals.</span></li>
+    </ul>
+    <ul class="chips"><li>Google ADK</li><li>Microsoft Agent Framework</li><li>LangGraph</li><li>Bedrock</li><li>Arize</li><li>OpenTelemetry</li><li>Prompt &amp; model versioning</li></ul>
+   </div>
+  </div>
+  <div>
     <h3 style="margin-bottom:8px">Platforms delivered on</h3>
     <div class="stackl" id="stack"></div>
-   </div>
   </div>
  </div>
 </section>
