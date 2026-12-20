@@ -148,7 +148,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v);outline-offset:3
 .cm-mh span{display:block;margin-top:4px;font:500 11.5px/1.4 var(--mono);letter-spacing:.04em;color:var(--mut)}
 .cm-m ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cm-m li{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;line-height:1.3;color:var(--ink)}
-.cm-m li b{font:600 13px/1.4 var(--mono);color:var(--v)}
+.cm-m li b{flex:none;min-width:2ch;font:600 13px/1.4 var(--mono);color:var(--v)}
 .cm-loop{margin:10px 0 0;text-align:center;font:500 12px/1.4 var(--mono);color:var(--v)}}
 .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin:8px 0 48px}
 .ops>div{padding:30px;display:flex;flex-direction:column;gap:16px}
@@ -428,7 +428,7 @@ dialog.lb button:hover{border-color:var(--v);color:var(--v)}
      <li><b>The LLM orchestrates; Python calculates.</b><span class="mut">Business rules and numbers live in deterministic, testable code, not in the prompt.</span></li>
      <li><b>Evals gate every release.</b><span class="mut">Regression suites run in CI and fail the build; repeated trials report pass rates with confidence intervals.</span></li>
     </ul>
-    <ul class="chips"><li>Google ADK</li><li>Microsoft Agent Framework</li><li>LangGraph</li><li>Bedrock</li><li>Arize</li><li>OpenTelemetry</li><li>Prompt &amp; model versioning</li></ul>
+    <ul class="chips"><li>Google ADK</li><li>Microsoft Agent Framework</li><li>LangGraph</li><li>LangChain Deep Agents</li><li>Bedrock</li><li>Arize</li><li>OpenTelemetry</li><li>Prompt &amp; model versioning</li></ul>
    </div>
   </div>
   <div>
