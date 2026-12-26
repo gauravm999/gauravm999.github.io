@@ -731,7 +731,7 @@ const pts=[
  [2011,.24,"Machine Learning at HP:|$7.7M campaign lift"],
  [2016,.42,"CPG recommenders|at 15–20M a month"],
  [2021,.55,"Pre-sales and discovery|at Accenture"],
- [2023,.68,"Built an AI/ML practice"],
+ [2023,.68,"Built an|AI/ML practice"],
  [2025.7,.90,"Agentic AI in production"]
 ];
 const svg=$("arcsvg");
@@ -749,11 +749,11 @@ const draw=()=>{
  pts.forEach((p,i)=>{
   const [px,py]=P[i];
   if(narrow&&i%2===1&&i!==pts.length-1)return;
-  const below=i===3||(narrow&&i===2),left=!below&&px>W*.62;
+  const below=(i===3&&W<1180)||(narrow&&i===2),left=!below&&px>W*.62;
   const anchor=left?"end":"start",dx=left?-12:12;
   s+=`<circle cx="${px}" cy="${py}" r="6" fill="var(--bg)" stroke="var(--v)" stroke-width="3"/>`;
   /* wrapped label: last line sits above the curve at the label's far end */
-  const L=p[2].split("|"),end=px+12+7*Math.max(...L.map(t=>t.length)),n=P[i+1];
+  const L=(i===4&&W<1180?p[2].replace("|"," "):p[2]).split("|"),end=px+12+7*Math.max(...L.map(t=>t.length)),n=P[i+1];
   let base=py-30;
   if(!left&&!below&&n){let lo=0,hi=1;const f=t=>1.5*t*(1-t)+t*t*t,u=Math.min(1,(end-px)/(n[0]-px));for(let k=0;k<20;k++){const t=(lo+hi)/2;f(t)<u?lo=t:hi=t}const c=py+(n[1]-py)*lo*lo*(3-2*lo);base=Math.min(base,c-12)}
   const top=below?py+48:base-16*(L.length-1);
