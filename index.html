@@ -103,6 +103,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v);outline-offset:3
 .figs strong{display:block;font:500 clamp(44px,4.6vw,64px)/1 var(--serif);margin-bottom:10px}
 .figs span{font-size:14.5px;color:var(--mut)}
 .figs .k strong{color:var(--v);font-style:normal}
+@media (min-width:600px){.figs{grid-template-columns:repeat(2,1fr)}.figs div:last-child{grid-column:span 2}}
+@media (min-width:1000px){.figs{grid-template-columns:repeat(12,1fr)}.figs div{grid-column:span 3}.figs div:nth-child(n+5){grid-column:span 4}}
 
 /* domain sections */
 .dark{background:var(--soft)}
@@ -646,7 +648,6 @@ nav .scroll a.on{color:var(--v)}
 const $=id=>document.getElementById(id);
 
 const figs=[
- ["19+","years in data, ML and AI"],
  ["200 hrs","saved every week by AI agents, across 10+ directors",1],
  ["48x","ROI on a CPG cross-sell recommender",1],
  ["+24%","revenue from airport pricing ML accelerators"],
