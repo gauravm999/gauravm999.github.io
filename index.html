@@ -727,7 +727,7 @@ $("obj").innerHTML=obj.map(o=>`<div><span class="small">${o[0]} · ${o[1]}</span
 /* hero trajectory chart */
 const pts=[
  [2006,.10,"Retail BI and analytics"],
- [2011,.24,"ML at HP: $7.7M campaign lift"],
+ [2011,.24,"Machine Learning at HP: $7.7M campaign lift"],
  [2016,.42,"CPG recommenders at 15–20M a month"],
  [2021,.55,"Pre-sales and discovery at Accenture"],
  [2023,.68,"Built an AI/ML practice"],
@@ -753,7 +753,7 @@ const draw=()=>{
   s+=`<circle cx="${px}" cy="${py}" r="6" fill="var(--bg)" stroke="var(--v)" stroke-width="3"/>`;
   s+=`<line x1="${px}" y1="${py-10}" x2="${px}" y2="${py-44}" style="stroke:var(--tickl)" stroke-width="1"/>`;
   s+=`<text class="y" x="${px+dx}" y="${py-50}" text-anchor="${anchor}">${Math.floor(p[0])}</text>`;
-  s+=`<text x="${px+dx}" y="${py-30}" text-anchor="${anchor}">${p[2]}</text>`;
+  s+=`<text x="${px+dx}" y="${py-30}" text-anchor="${anchor}" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">${p[2]}</text>`;
  });
  if(!narrow)s+=`<text class="in" x="${W-pad}" y="${H-24}" text-anchor="end">19+ YEARS · ANALYTICS TO AUTONOMOUS AGENTS</text>`;
  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
