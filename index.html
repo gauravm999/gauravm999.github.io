@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--v);outline-offset:3
 .btn.p:hover{filter:brightness(1.08)}
 .chart{margin-top:clamp(12px,2vw,24px);margin-inline:calc(-1*max(5vw,16px));height:clamp(300px,36vw,440px);position:relative}
 .chart svg{width:100%;height:100%;display:block}
-@media (min-width:1000px){.chart{margin-top:clamp(-260px,-17vw,-140px)}}
+@media (min-width:1000px){.chart{margin-top:clamp(-224px,calc(36px - 17vw),-104px)}}
 .chart text{font:500 13px "Geist",sans-serif;fill:var(--ink)}
 .chart text.y{font:500 22px var(--serif);font-style:normal;fill:var(--v)}
 .chart text.in{font:500 11px var(--mono);letter-spacing:.14em;fill:var(--mut);text-transform:uppercase}
@@ -727,10 +727,10 @@ $("obj").innerHTML=obj.map(o=>`<div><span class="small">${o[0]} · ${o[1]}</span
 
 /* hero trajectory chart */
 const pts=[
- [2006,.10,"Retail BI and analytics"],
- [2011,.24,"Machine Learning at HP: $7.7M campaign lift"],
- [2016,.42,"CPG recommenders at 15–20M a month"],
- [2021,.55,"Pre-sales and discovery at Accenture"],
+ [2006,.10,"Retail BI|and analytics"],
+ [2011,.24,"Machine Learning at HP:|$7.7M campaign lift"],
+ [2016,.42,"CPG recommenders|at 15–20M a month"],
+ [2021,.55,"Pre-sales and discovery|at Accenture"],
  [2023,.68,"Built an AI/ML practice"],
  [2025.7,.90,"Agentic AI in production"]
 ];
@@ -749,12 +749,17 @@ const draw=()=>{
  pts.forEach((p,i)=>{
   const [px,py]=P[i];
   if(narrow&&i%2===1&&i!==pts.length-1)return;
-  const left=px>W*.62;
+  const below=i===3||(narrow&&i===2),left=!below&&px>W*.62;
   const anchor=left?"end":"start",dx=left?-12:12;
   s+=`<circle cx="${px}" cy="${py}" r="6" fill="var(--bg)" stroke="var(--v)" stroke-width="3"/>`;
-  s+=`<line x1="${px}" y1="${py-10}" x2="${px}" y2="${py-44}" style="stroke:var(--tickl)" stroke-width="1"/>`;
-  s+=`<text class="y" x="${px+dx}" y="${py-50}" text-anchor="${anchor}">${Math.floor(p[0])}</text>`;
-  s+=`<text x="${px+dx}" y="${py-30}" text-anchor="${anchor}" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round">${p[2]}</text>`;
+  /* wrapped label: last line sits above the curve at the label's far end */
+  const L=p[2].split("|"),end=px+12+7*Math.max(...L.map(t=>t.length)),n=P[i+1];
+  let base=py-30;
+  if(!left&&!below&&n){let lo=0,hi=1;const f=t=>1.5*t*(1-t)+t*t*t,u=Math.min(1,(end-px)/(n[0]-px));for(let k=0;k<20;k++){const t=(lo+hi)/2;f(t)<u?lo=t:hi=t}const c=py+(n[1]-py)*lo*lo*(3-2*lo);base=Math.min(base,c-12)}
+  const top=below?py+48:base-16*(L.length-1);
+  s+=`<line x1="${px}" y1="${below?py+10:py-10}" x2="${px}" y2="${below?top+16*(L.length-1):top-14}" style="stroke:var(--tickl)" stroke-width="1"/>`;
+  s+=`<text class="y" x="${px+dx}" y="${top-20}" text-anchor="${anchor}">${Math.floor(p[0])}</text>`;
+  s+=`<text x="${px+dx}" y="${top}" text-anchor="${anchor}">${L.map((t,k)=>`<tspan x="${px+dx}" dy="${k?16:0}">${t}</tspan>`).join("")}</text>`;
  });
  if(!narrow)s+=`<text class="in" x="${W-pad}" y="${H-24}" text-anchor="end">19+ YEARS · ANALYTICS TO AUTONOMOUS AGENTS</text>`;
  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
