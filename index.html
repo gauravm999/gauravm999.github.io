@@ -265,7 +265,7 @@ background:none;border:1px solid var(--line);color:var(--mut);cursor:pointer;tra
 :root[data-theme="light"] .theme-t .moon{display:none}
 @media (max-width:899px){.theme-t{position:absolute;top:10px;right:max(5vw,16px);margin:0}nav .w{position:relative}}
 
-.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.shots{grid-column:1/-1;display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .shot{display:block;padding:0;margin:0;border:0;background:none;color:inherit;cursor:zoom-in;text-align:left}
 .shot i{display:block;border:1px solid var(--line);border-radius:8px;background:var(--soft);overflow:hidden;aspect-ratio:16/10}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .3s}
@@ -273,6 +273,8 @@ background:none;border:1px solid var(--line);color:var(--mut);cursor:pointer;tra
 .shot:hover i{border-color:var(--v)}
 .shot:hover span{color:var(--v)}
 .shot span{display:block;margin-top:7px;font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.shot em{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-style:normal}
+.shot em b{padding:3px 8px;border:1px solid var(--ring2);border-radius:4px;background:var(--tint);color:var(--v);font:600 11px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase}
 .od .shots{margin-top:14px}
 dialog.lb{border-radius:12px;overflow:hidden;max-width:min(1400px,94vw);max-height:94vh;width:fit-content;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 dialog.lb::backdrop{background:rgba(0,0,0,.82)}
@@ -844,6 +846,34 @@ if(!calm){
 </script>
 <dialog class="lb" id="lb" aria-label="Screenshot"><img alt=""><div class="cap"><span></span><button type="button">Close ✕</button></div></dialog>
 <script>
+/* What each screenshot shows. Key = image file name. */
+const tags={
+ "pacing-agent-demo":["Harness","Evaluation","Observability"],
+ "pacing-agent-architecture":["Architecture","Harness"],
+ "campaign-manager-agent":["Agent","Architecture"],
+ "campaign-pacing-architecture":["Architecture","Harness"],
+ "arize-eval-traces":["Evaluation","Observability"],
+ "arize-tracing-dashboard":["Observability"],
+ "renewal-agent-refusal":["Harness","Control"],
+ "renewal-desk":["Harness","Human approval"],
+ "renewal-evals":["Evaluation"],
+ "renewal-trace":["Observability"],
+ "contact-centre-overview":["Use case canvas","Architecture"],
+ "assortment-recommender":["Recommender","RAG"],
+ "ecommerce-segmentation":["Segmentation"],
+ "ecommerce-recommendations":["Recommender"],
+ "retail-mmm":["Media mix model","Architecture"],
+ "nba-ecommerce":["Recommender","RAG"],
+ "hcp-nba-rag":["RAG"],
+ "medical-chatbot":["RAG","Architecture"],
+ "car-park-pricing":["Forecasting"],
+ "agentic-ai-financial-advisor":["Agent"],
+ "fs-client-query-chatbot":["Multi-agent","Architecture"],
+ "fs-reconciliation-chatbot":["Multi-agent","Architecture"]
+};
+document.querySelectorAll(".shot").forEach(b=>{const t=tags[b.dataset.full.slice(4,-5)];if(!t)return;
+ b.querySelector("span").insertAdjacentHTML("beforebegin",`<em>${t.map(x=>`<b>${x}</b>`).join("")}</em>`);
+ b.dataset.cap=t.join(" · ")+": "+b.dataset.cap;b.setAttribute("aria-label","Enlarge screenshot: "+b.dataset.cap)});
 {const d=document.getElementById("lb"),im=d.querySelector("img"),cp=d.querySelector(".cap span");
 document.addEventListener("click",e=>{const b=e.target.closest(".shot");if(!b)return;im.src=b.dataset.full;im.alt=b.dataset.cap;cp.textContent=b.dataset.cap;d.showModal()});
 d.querySelector("button").addEventListener("click",()=>d.close());
