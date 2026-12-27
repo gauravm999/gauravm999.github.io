@@ -273,8 +273,8 @@ background:none;border:1px solid var(--line);color:var(--mut);cursor:pointer;tra
 .shot:hover i{border-color:var(--v)}
 .shot:hover span{color:var(--v)}
 .shot span{display:block;margin-top:7px;font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.shot em{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-style:normal}
-.shot em b{padding:3px 8px;border:1px solid var(--ring2);border-radius:4px;background:var(--tint);color:var(--v);font:600 11px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.shot em,.od li em{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-style:normal}
+.shot em b,.od li em b{padding:3px 8px;border:1px solid var(--ring2);border-radius:4px;background:var(--tint);color:var(--v);font:600 11px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase}
 .od .shots{margin-top:14px}
 dialog.lb{border-radius:12px;overflow:hidden;max-width:min(1400px,94vw);max-height:94vh;width:fit-content;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 dialog.lb::backdrop{background:rgba(0,0,0,.82)}
@@ -686,7 +686,7 @@ $("med").innerHTML=uc([
 ]);
 
 const od=[
- ["Telecom",["<b>~$770K</b> proposal for a Global Telecom with AWS ProServe: 8 ML and agentic use cases for TV, from churn and CLV to next-best-offer and discount optimization","Revenue forecasting for a US Telecom at <b>~99%</b> accuracy with Chronos-2 on SageMaker"]],
+ ["Telecom",["<b>~$770K</b> proposal for a Global Telecom with AWS ProServe: 8 ML and agentic use cases for TV, from churn and CLV to next-best-offer and discount optimization","Revenue forecasting for a US Telecom at <b>~99%</b> accuracy with Chronos-2 on SageMaker<em><b>AWS SageMaker</b><b>AWS SageMaker Code Editor</b><b>Python</b></em>"]],
  ["Pharma &amp; healthcare",["Next Best Action for a Global Pharma's HCP engagement: <b>+20%</b> sales","Databricks LLMOps reference architecture for NBA on IQVIA, Veeva and EHR data","Medical assistant and treatment-plan RAG chatbots: <b>30%</b> less search time"],[["hcp-nba-rag","HCP content recommendation via RAG"],["medical-chatbot","Medical assistant chatbot and RAG architecture"]]],
  ["Travel &amp; airports",["Two Databricks ML accelerators for an International Airport: car park price prediction and online price forecasting","<b>+24%</b> revenue at 90% model accuracy; a <b>US$15M</b> opportunity identified","Lakehouse, Feature Store, AutoML, MLflow registry and what-if scenarios"],[["car-park-pricing","Car park price prediction and forecasting"]]],
  ["Wealth management",["AI Financial Advisor POC for a Canadian Bank, with Claude Code and MCP"],[["agentic-ai-financial-advisor","Agentic AI Financial Advisor"]]],
